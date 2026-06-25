@@ -1,0 +1,2 @@
+async function loadTrades(){try{const r=await cloudApi('listTrades');if(!r.ok)throw new Error(r.error);renderTrades(r.trades||[])}catch(e){alert('โหลด Trades ไม่ได้: '+e.message)}}
+function renderTrades(trades){$('tradeBody').innerHTML=trades.map(t=>`<tr><td>${t.tradeDate||''} ${t.tradeTime||''}</td><td>${t.symbol||''}</td><td>${t.direction||''}</td><td>${t.status||''}</td><td>${t.entry||''}</td><td>${t.sl||''}</td><td>${t.tp1||''}/${t.tp2||''}/${t.tp3||''}</td><td>${t.decision||''}</td></tr>`).join('')}
