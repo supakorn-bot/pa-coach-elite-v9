@@ -1,14 +1,14 @@
 const PA_COACH_WEB_VERSION = {
   name: 'PA Coach ELITE v9',
-  version: 'v9.0.1',
+  version: 'v9.0.2',
   buildDate: '2026-06-25',
-  buildTime: '17:45 TH',
-  release: 'Guardian + Alerts + Journal + Version Manager',
+  buildTime: '20:15 TH',
+  release: 'Alerts ภาษาไทย + Status อ่านง่าย + Version Manager',
   notes: [
-    'เพิ่ม Version Manager ให้เห็นเวอร์ชันเว็บชัดเจน',
-    'แสดง API Version หลังทดสอบ API',
-    'เพิ่ม Build Date และ Release Note',
-    'ช่วยเช็กว่า GitHub Pages โหลดไฟล์ล่าสุดหรือยัง'
+    'เปลี่ยน gte/lte เป็นภาษาไทย: ราคา ≥ เป้า / ราคา ≤ เป้า',
+    'เปลี่ยน ACTIVE เป็น กำลังรอ และ TRIGGERED เป็น แจ้งแล้ว',
+    'ปรับหัวตาราง Alerts ให้อ่านง่ายขึ้น',
+    'คง API v4.0.1 เดิม ใช้ Google Sheet และ Telegram ต่อได้ทันที'
   ]
 };
 
