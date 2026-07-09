@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>PA Coach ELITE v9.0.1 - Trading OS</title>
+  <title>PA Coach ELITE v10.0.1 - Trading OS</title>
   <link rel="stylesheet" href="css/app.css" />
 </head>
 <body>
   <aside class="side">
-    <h1>PA Coach<br><span>ELITE v9.0.2</span></h1>
+    <h1>PA Coach<br><span>ELITE v10.0.1</span></h1>
     <button class="nav active" data-page="dashboard">🏠 Dashboard</button>
     <button class="nav" data-page="planner">📋 Daily Plan</button>
     <button class="nav" data-page="guardian">🛡 Guardian</button>
@@ -17,14 +17,14 @@
     <button class="nav" data-page="stats">📊 Statistics</button>
     <button class="nav" data-page="settings">⚙ Settings</button>
     <p class="rule">กฎหลัก: เขียนแผนไม่ได้ = ยังไม่เข้า</p>
-    <div id="versionBox" class="versionBox">Version v9.0.1</div>
+    <div id="versionBox" class="versionBox">Version v10.0.0</div>
   </aside>
 
   <main>
     <section id="dashboard" class="page active">
       <div class="hero card">
         <h2>Trading Operating System</h2>
-        <p>17:00 Workflow + Setup Score + Entry Lock + Google Sheet + Telegram</p>
+        <p>Multi-Timeframe Engine + Sweep/BOS + FOMO Guard + Entry Lock</p>
         <span id="apiBadge" class="badge warn">API ยังไม่ได้ทดสอบ</span>
       </div>
       <div class="cards3">
@@ -40,42 +40,49 @@
     <section id="planner" class="page">
       <div class="card"><h2>Daily Plan</h2><p>โหลดแผนจาก Sheet หรือกรอกแผนเอง แล้วส่งไป Guardian</p>
         <button class="primary" onclick="loadDailyPlans()">โหลดแผนวันนี้จาก Sheet</button>
-        <button onclick="presetXAU()">Preset XAU SELL</button>
+        <button onclick="presetXAU()">Preset XAU BUY</button>
         <button onclick="presetGJ()">Preset GJ WAIT</button>
+        <button onclick="presetAU()">Preset AU WAIT</button>
         <div id="planStatus" class="status">ยังไม่ได้โหลด</div>
         <div class="tablewrap"><table><thead><tr><th>Symbol</th><th>Bias</th><th>Direction</th><th>Zone/Entry</th><th>SL</th><th>TP</th><th>Decision</th><th>ใช้แผน</th></tr></thead><tbody id="plansBody"></tbody></table></div>
       </div>
     </section>
 
     <section id="guardian" class="page">
-      <div class="card"><h2>Trading Guardian</h2><p>ถ้า Setup ไม่ครบ ระบบจะล็อกคำสั่งเข้าเทรด</p>
+      <div class="card"><h2>Trading Guardian v10</h2><p>ระบบคิดตามลำดับ PA: Bias → Sweep → BOS → Zone → Trigger → Risk</p>
         <div class="grid">
-          <div><label>Symbol</label><select id="symbol"><option>XAUUSD</option><option>GBPJPY</option><option>AUDUSD</option><option>ETHUSD</option></select></div>
+          <div><label>Trading Style</label><select id="styleMode"><option value="SWING">Swing: D1 → H4 → M15</option><option value="DAYTRADE">Day Trade: H4 → H1 → M5</option><option value="FAST">Fast: H1 → M15 → M1</option></select></div>
+          <div><label>Symbol</label><select id="symbol"><option>XAUUSD</option><option>GBPJPY</option><option>AUDUSD</option><option>ETHUSD</option><option>BTCUSD</option></select></div>
           <div><label>Market</label><select id="market"><option>Gold</option><option>Forex</option><option>Crypto</option></select></div>
           <div><label>Direction</label><select id="direction"><option>WAIT</option><option>BUY</option><option>SELL</option></select></div>
-          <div><label>TF</label><select id="tf"><option>H4</option><option>D1</option><option>M15</option></select></div>
+          <div><label id="biasTfLabel">Bias TF</label><select id="biasTf"><option>D1</option><option>H4</option><option>H1</option></select></div>
+          <div><label id="setupTfLabel">Setup TF</label><select id="setupTf"><option>H4</option><option>H1</option><option>M15</option></select></div>
+          <div><label id="triggerTfLabel">Trigger TF</label><select id="triggerTf"><option>M15</option><option>M5</option><option>M1</option></select></div>
+          <div><label>Current Price</label><input id="currentPrice" type="number" step="0.001" placeholder="ราคาปัจจุบัน"></div>
           <div><label>Entry</label><input id="entry" type="number" step="0.001"></div>
           <div><label>SL</label><input id="sl" type="number" step="0.001"></div>
           <div><label>TP1</label><input id="tp1" type="number" step="0.001"></div>
           <div><label>TP2</label><input id="tp2" type="number" step="0.001"></div>
           <div><label>TP3</label><input id="tp3" type="number" step="0.001"></div>
           <div><label>RR</label><input id="rr" readonly></div>
-          <div class="full"><label>Zone / Plan</label><input id="zone" placeholder="เช่น 4010-4025"></div>
-          <div class="full"><label>เหตุผลก่อนเข้า</label><textarea id="reason" placeholder="Bias / Zone / Trigger / Entry / SL / TP / RR"></textarea></div>
+          <div class="full"><label>Zone / Plan</label><input id="zone" placeholder="เช่น 4060-4090"></div>
+          <div class="full"><label>เหตุผลก่อนเข้า</label><textarea id="reason" placeholder="Bias / Zone / Sweep / BOS / Trigger / Entry / SL / TP / RR"></textarea></div>
         </div>
+        <div class="card flowBox"><h3>MTF Flow</h3><div id="tfFlow" class="flowText">D1 → H4 → M15</div><p id="fomoText" class="muted">FOMO Guard พร้อมทำงานเมื่อใส่ Zone และ Current Price</p></div>
         <div class="checks">
-          <label><input type="checkbox" id="cW1"> W1 Trend ตรง Bias <span>15</span></label>
-          <label><input type="checkbox" id="cD1"> D1 Trend ตรง Bias <span>15</span></label>
-          <label><input type="checkbox" id="cH4"> H4 Structure ชัด <span>15</span></label>
-          <label><input type="checkbox" id="cZone"> ราคาอยู่ใน Zone <span>15</span></label>
-          <label><input type="checkbox" id="cTrigger"> มี Trigger M15/PA <span>15</span></label>
-          <label><input type="checkbox" id="cRR"> RR ≥ 1:2 <span>10</span></label>
-          <label><input type="checkbox" id="cNews"> ไม่มีข่าวแดง/ส้ม <span>10</span></label>
+          <label><input type="checkbox" id="cBias"> Bias ตรงแผน <span>10</span></label>
+          <label><input type="checkbox" id="cSweepHTF"> Sweep ที่ Bias TF เกิดแล้ว <span>15</span></label>
+          <label><input type="checkbox" id="cBosHTF"> BOS ที่ Bias TF เกิดแล้ว <span>20</span></label>
+          <label><input type="checkbox" id="cBosSetup"> BOS ที่ Setup TF เกิดแล้ว <span>15</span></label>
+          <label><input type="checkbox" id="cZone"> ราคาอยู่ใน Zone <span>10</span></label>
+          <label><input type="checkbox" id="cTrigger"> มี Trigger ที่ Trigger TF <span>15</span></label>
+          <label><input type="checkbox" id="cRR"> RR ≥ 1:2 <span>5</span></label>
+          <label><input type="checkbox" id="cNews"> ไม่มีข่าวแดง/ส้ม <span>5</span></label>
           <label><input type="checkbox" id="cEmotion"> ไม่ FOMO / ไม่แก้แค้น <span>5</span></label>
         </div>
         <div class="cards3">
           <div class="card mini"><h3>Score</h3><div id="score" class="scoreBig">0</div><p id="grade">LOCKED</p></div>
-          <div class="card mini"><h3>Decision</h3><div id="decision" class="decisionText no">NO TRADE</div><p id="lockReason">Checklist ยังไม่ครบ</p></div>
+          <div class="card mini"><h3>Decision</h3><div id="decision" class="decisionText no">NO TRADE</div><p id="lockReason">รอ PA Flow ให้ครบ</p></div>
           <div class="card mini"><h3>Action</h3><button id="enterBtn" class="disabled" onclick="saveGuardianTrade()" disabled>ENTER TRADE</button><button onclick="sendGuardianTelegram()">ส่ง Telegram</button></div>
         </div>
       </div>
@@ -84,7 +91,7 @@
     <section id="alerts" class="page">
       <div class="card"><h2>Price Alerts</h2>
         <div class="grid">
-          <div><label>Symbol</label><input id="alertSymbol" value="XAUUSD"></div>
+          <div><label>Symbol</label><input id="alertSymbol" value="XAUUSD" placeholder="XAUUSD / GBPJPY / AUDUSD / ETHUSD / BTCUSD"></div>
           <div><label>API Symbol</label><input id="alertApiSymbol" value="XAU/USD"></div>
           <div><label>Condition</label><select id="alertCondition"><option value="gte">ราคา ≥ เข้า</option><option value="lte">ราคา ≤ เข้า</option></select></div>
           <div><label>Target</label><input id="alertTarget" type="number" step="0.001"></div>
@@ -102,7 +109,7 @@
 
     <section id="stats" class="page"><div class="card"><h2>Statistics</h2><button class="primary" onclick="loadStats()">คำนวณสถิติ</button><div id="statsBox" class="cards3"></div></div></section>
 
-    <section id="settings" class="page"><div class="card"><h2>Settings</h2><div class="grid"><div class="full"><label>Apps Script Web App URL /exec</label><input id="apiUrl" placeholder="https://script.google.com/macros/s/.../exec"></div><div class="full"><label>API Secret</label><input id="apiSecret" type="password" placeholder="PA_COACH_SECRET"></div></div><button class="primary" onclick="saveSettings()">บันทึกค่า</button><button onclick="testApi()">ทดสอบ API</button><button onclick="testTelegram()">ทดสอบ Telegram</button><div id="settingsStatus" class="status">ยังไม่ได้ทดสอบ</div></div></section>
+    <section id="settings" class="page"><div class="card"><h2>Settings</h2><div class="grid"><div class="full"><label>Apps Script Web App URL /exec</label><input id="apiUrl" placeholder="https://script.google.com/macros/s/.../exec"></div><div class="full"><label>API Secret</label><input id="apiSecret" type="password" placeholder="PA_COACH_SECRET"></div></div><button class="primary" onclick="saveSettings()">บันทึกค่า</button><button onclick="testApi()">ทดสอบ API</button><button onclick="testTelegram()">ทดสอบ Telegram</button><button onclick="clearSettings()">ล้างค่า</button><div id="settingsStatus" class="status">ยังไม่ได้ทดสอบ</div></div></section>
   </main>
   <script src="js/version.js"></script><script src="js/api.js"></script><script src="js/guardian.js"></script><script src="js/planner.js"></script><script src="js/alerts.js"></script><script src="js/journal.js"></script><script src="js/app.js"></script>
 </body>
