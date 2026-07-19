@@ -4,7 +4,7 @@ function init(){
   if(typeof renderVersionInfo==='function')renderVersionInfo();
   const s=getSettings();
   if(typeof applySettingsToForm==='function')applySettingsToForm();
-  const guardianIds=['entry','sl','tp1','tp2','tp3','direction','styleMode','symbol','market','biasTf','setupTf','triggerTf','zone','currentPrice',...Object.keys(scoreMap)];
+  const guardianIds=['entry','sl','tp1','tp2','tp3','direction','styleMode','symbol','market','biasTf','setupTf','triggerTf','zone','currentPrice','scenarioType','htfTrend','htfLocation','htfConfirmation',...Object.keys(scoreMap)];
   guardianIds.forEach(id=>{const el=$(id); if(el){el.addEventListener('input',evaluateGuardian);el.addEventListener('change',evaluateGuardian)}});
   if($('symbol'))syncSymbolMarket();
   evaluateGuardian();
